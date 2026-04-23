@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Elizabeth Makabali | Gospel Singer</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================
+   BASE RESET
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Orbitron', sans-serif;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+
+  /* peaceful worship-style background */
+  background: url("stage.jpg") no-repeat center center fixed;
+  background-size: cover;
+
+  color: #eaffea;
+}
+
+/* DARK SPIRITUAL OVERLAY */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.68);
+  z-index: 1;
+}
+
+/* =========================
+   WORSHIP LIGHT LINES (GREEN + GOLD)
+========================= */
+.lines {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.line {
+  position: absolute;
+  opacity: 0.35;
+  box-shadow: 0 0 12px currentColor;
+}
+
+/* vertical light fall */
+@keyframes verticalMove {
+  0% { transform: translateY(-20vh); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateY(120vh); opacity: 0; }
+}
+
+/* horizontal sound wave */
+@keyframes horizontalMove {
+  0% { transform: translateX(-30vw); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateX(130vw); opacity: 0; }
+}
+
+/* =========================
+   MAIN UI
+========================= */
+.container {
+  position: relative;
+  z-index: 3;
+  height: 100%;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 15px;
+  padding: 20px;
+  text-align: center;
+}
+
+/* NAME */
+h1 {
+  font-size: clamp(26px, 4vw, 44px);
+  color: #7CFF7C;
+  text-shadow: 0 0 18px #7CFF7C;
+  letter-spacing: 2px;
+}
+
+/* PROFILE */
+.profile-pic {
+  width: clamp(140px, 25vw, 240px);
+  height: clamp(140px, 25vw, 240px);
+  border-radius: 50%;
+  border: 3px solid #7CFF7C;
+  box-shadow: 0 0 25px #7CFF7C;
+  object-fit: cover;
+}
+
+/* CARD */
+.card {
+  width: 90%;
+  max-width: 520px;
+  background: rgba(0, 60, 20, 0.25);
+  padding: 18px;
+  border-radius: 12px;
+  border: 1px solid rgba(124, 255, 124, 0.25);
+  backdrop-filter: blur(10px);
+}
+
+.card h3 {
+  color: #d7ffd7;
+  margin-bottom: 8px;
+}
+
+.card p {
+  color: #f1fff1;
+  opacity: 0.92;
+}
+
+/* =========================
+   MOBILE
+========================= */
+@media (max-width: 768px) {
+  .card {
+    width: 95%;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="overlay"></div>
+<div class="lines" id="lines"></div>
+
+<script>
+
+/* =========================
+   WORSHIP ATMOSPHERE LINES
+========================= */
+const isMobile = window.innerWidth < 768;
+const totalLines = isMobile ? 50 : 180;
+
+/* GREEN + GOLD WORSHIP COLORS */
+const colors = ["#7CFF7C", "#00c853", "#ffd700", "#b9ffb9"];
+
+const container = document.getElementById("lines");
+
+for (let i = 0; i < totalLines; i++) {
+
+  const line = document.createElement("div");
+  line.classList.add("line");
+
+  const color = colors[Math.floor(Math.random() * colors.length)];
+  line.style.background = color;
+  line.style.color = color;
+
+  const speed = Math.random() * 6 + 3;
+
+  if (i < totalLines / 2) {
+    // vertical worship light
+    line.style.width = "2px";
+    line.style.height = "120vh";
+    line.style.left = Math.random() * 100 + "vw";
+    line.style.animation = `verticalMove ${speed}s linear infinite`;
+  } else {
+    // horizontal sound wave
+    line.style.height = "2px";
+    line.style.width = "120vw";
+    line.style.top = Math.random() * 100 + "vh";
+    line.style.animation = `horizontalMove ${speed}s linear infinite`;
+  }
+
+  container.appendChild(line);
+}
+
+</script>
+
+<!-- UI -->
+<div class="container">
+
+  <h1>Elizabeth Makabali</h1>
+
+  <img src="elizabeth.jpg" class="profile-pic">
+
+  <div class="card">
+    <h3>ABOUT THE MINISTRY</h3>
+    <p>Elizabeth Makabali is a gospel singer called to minister through worship, praise, and uplifting spiritual music that inspires faith and hope.</p>
+  </div>
+
+  <div class="card">
+    <h3>MUSIC STYLE</h3>
+    <p>Gospel Worship • Praise • Contemporary Christian Music • Soulful Worship Experience</p>
+  </div>
+
+  <div class="card">
+    <h3>SPIRITUAL VISION</h3>
+    <p>To spread the message of God’s love through powerful vocals, worship atmosphere, and heartfelt ministry.</p>
+  </div>
+
+</div>
+
+</body>
+</html>
